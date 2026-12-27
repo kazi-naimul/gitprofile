@@ -10,6 +10,23 @@ const companies = CONFIG.experiences.reduce<Role[][]>((groups, role) => {
   return groups;
 }, []);
 
+const monthIndex = (date: string) => {
+  // The leading day keeps "Mar 2025" parseable in every browser.
+  const d = date === 'Present' ? new Date() : new Date(`1 ${date}`);
+  return d.getFullYear() * 12 + d.getMonth();
+};
+
+/** Time at a company, counting both the first and last month. */
+const tenure = (roles: Role[]) => {
+  const months =
+    monthIndex(roles[0].to) - monthIndex(roles[roles.length - 1].from) + 1;
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  return [years && `${years} yr`, rest && `${rest} mo`]
+    .filter(Boolean)
+    .join(' ');
+};
+
 /** Career history with a line that fills as the page scrolls. */
 const Timeline = () => {
   const list = useRef<HTMLOListElement>(null);
@@ -45,17 +62,23 @@ const Timeline = () => {
           className={roles[0].to === 'Present' ? 'is-current' : undefined}
         >
           <img className="logo" src={roles[0].logo} alt="" />
-          <h3>
-            <a href={roles[0].companyLink} target="_blank" rel="noreferrer">
-              {roles[0].company}
-            </a>
-          </h3>
+          <div className="timeline-head">
+            <h3>
+              <a href={roles[0].companyLink} target="_blank" rel="noreferrer">
+                {roles[0].company}
+              </a>
+            </h3>
+            <span>{tenure(roles)}</span>
+          </div>
           <ul>
             {roles.map((role) => (
               <li key={role.from}>
                 <span>{role.position}</span>
                 <span className="muted">
-                  {role.from} – {role.to}
+                  {role.from} –{' '}
+                  <span className={role.to === 'Present' ? 'now' : undefined}>
+                    {role.to}
+                  </span>
                 </span>
               </li>
             ))}
