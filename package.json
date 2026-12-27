@@ -3,6 +3,9 @@
   "description": "Create an automatic portfolio based on GitHub profile",
   "version": "3.0.0",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "license": "MIT",
   "author": "arifszn",
   "repository": {
