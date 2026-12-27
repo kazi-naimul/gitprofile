@@ -13,8 +13,22 @@ const CONFIG = {
   // Shown at the top of the page.
   intro: {
     name: 'Kazi Naimul Hoque',
-    text: 'Senior software engineer in Dhaka. I have been building web apps and backend systems since 2017.',
+    text: 'Forward deployed engineer in Dhaka. I join client teams, find what they need and ship it, with AI agents in the loop.',
   },
+  approach: [
+    {
+      title: 'Inside the client team',
+      text: "At Miaki I work embedded in Banglalink's Digital Platform Engineering team, building high-traffic platforms including MyBL and RYZE.",
+    },
+    {
+      title: 'From requirement to release',
+      text: 'Building software since 2017, and later leading teams through requirement analysis, architecture and delivery. TrackMint and Boiaura are my own products.',
+    },
+    {
+      title: 'With AI agents',
+      text: 'I use coding agents like Claude Code to explore, build and test faster. I set the direction, review the code and own what ships.',
+    },
+  ],
   projects: {
     github: {
       display: true, // Display GitHub projects?
@@ -72,9 +86,9 @@ const CONFIG = {
     },
   },
   seo: {
-    title: 'Kazi Naimul Hoque - Portfolio',
+    title: 'Kazi Naimul Hoque - Forward Deployed Engineer',
     description:
-      'Senior software engineer in Dhaka, building web apps and backend systems.',
+      'Forward deployed engineer in Dhaka. Joins client teams and ships backend systems and apps, with AI agents in the loop.',
     imageURL: 'https://avatars.githubusercontent.com/u/90389165?v=4',
   },
   social: {
@@ -119,7 +133,7 @@ const CONFIG = {
     {
       company: 'Miaki',
       position: 'Senior Software Engineer',
-      from: 'March 2025',
+      from: 'Mar 2025',
       to: 'Present',
       companyLink: 'https://miaki.co',
       logo: '/logos/miaki.png',
@@ -127,24 +141,24 @@ const CONFIG = {
     {
       company: 'RoBenDevs',
       position: 'Software Engineer IV & Pod Leader',
-      from: 'April 2024',
-      to: 'March 2025',
+      from: 'Apr 2024',
+      to: 'Mar 2025',
       companyLink: 'https://robendevs.com',
       logo: '/logos/robendevs.png',
     },
     {
       company: 'RoBenDevs',
       position: 'Software Engineer III',
-      from: 'September 2023',
-      to: 'March 2024',
+      from: 'Sep 2023',
+      to: 'Mar 2024',
       companyLink: 'https://robendevs.com',
       logo: '/logos/robendevs.png',
     },
     {
       company: 'Orangetoolz',
-      position: 'Sr. Software Engineer',
+      position: 'Senior Software Engineer',
       from: 'Jan 2022',
-      to: 'August 2023',
+      to: 'Aug 2023',
       companyLink: 'https://orangetoolz.com',
       logo: '/logos/orangetoolz.png',
     },

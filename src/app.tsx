@@ -6,11 +6,9 @@ import Projects from './components/projects';
 import Repos from './components/repos';
 import Timeline from './components/timeline';
 import { ICONS } from './lib/icons';
-import { spotlight } from './lib/spotlight';
 import { useArticles } from './lib/use-articles';
-import { useReveal } from './lib/use-reveal';
 
-const { intro, social, resume, skills, github } = CONFIG;
+const { intro, approach, social, resume, skills, github } = CONFIG;
 
 const profiles = [
   {
@@ -46,10 +44,9 @@ const Profiles = () => (
 
 const App = () => {
   const articles = useArticles();
-  useReveal();
 
   return (
-    <div onPointerMove={spotlight}>
+    <div>
       <Analytics id={CONFIG.googleAnalytics.id} />
 
       <header className="bar">
@@ -96,22 +93,28 @@ const App = () => {
             )}
           </div>
           <RiverNight />
-          <p className="hint">Click anywhere for more fireflies</p>
+          <p className="hint">Tap or click anywhere for more fireflies</p>
         </section>
 
-        <section className="block" data-reveal>
+        <section className="block split" id="approach">
+          <h2>How I work</h2>
+          <ul className="approach">
+            {approach.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p className="muted">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="block">
           <h2>Tech stack</h2>
           <ul className="stack">
             {skills.map((skill) => {
               const Icon = ICONS[skill]?.icon;
               return (
-                <li
-                  className="card"
-                  key={skill}
-                  style={
-                    { '--glow': ICONS[skill]?.color } as React.CSSProperties
-                  }
-                >
+                <li className="card" key={skill}>
                   {Icon && <Icon aria-hidden="true" />}
                   {skill}
                 </li>
@@ -120,12 +123,12 @@ const App = () => {
           </ul>
         </section>
 
-        <section className="block split" id="experience" data-reveal>
+        <section className="block split" id="experience">
           <h2>Experience and education</h2>
           <Timeline />
         </section>
 
-        <section className="block" id="open-source" data-reveal>
+        <section className="block" id="open-source">
           <div className="block-head">
             <h2>Open source</h2>
             <a
@@ -139,12 +142,12 @@ const App = () => {
           <Repos />
         </section>
 
-        <section className="block split" id="projects" data-reveal>
+        <section className="block split" id="projects">
           <h2>Other projects</h2>
           <Projects />
         </section>
 
-        <section className="block split" id="writing" data-reveal>
+        <section className="block split" id="writing">
           <h2>Articles</h2>
           <ul className="articles">
             {articles.map((article) => (

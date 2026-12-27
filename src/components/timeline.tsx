@@ -40,7 +40,10 @@ const Timeline = () => {
   return (
     <ol className="timeline" ref={list}>
       {companies.map((roles) => (
-        <li key={roles[0].company}>
+        <li
+          key={roles[0].company}
+          className={roles[0].to === 'Present' ? 'is-current' : undefined}
+        >
           <img className="logo" src={roles[0].logo} alt="" />
           <h3>
             <a href={roles[0].companyLink} target="_blank" rel="noreferrer">
