@@ -2,7 +2,7 @@
   <clipPath id="c"><rect width="64" height="64" rx="14" /></clipPath>
   <g clip-path="url(#c)">
     <path fill="#0f3b2e" d="M0 0h64v64H0z" />
-    <circle cx="40" cy="22" r="14" fill="#f3f6d8" />
-    <path fill="#3ddc97" d="M4 36c8 7 18 9 28 9s20-2 28-9c-3 12-12 19-28 19S7 48 4 36z" />
+    <circle cx="38" cy="25" r="15" fill="#f3f6d8" />
+    <path fill="#3ddc97" d="M0 38c14-7 26-3 36 4s19 7 28 3v19H0z" />
   </g>
 </svg>
