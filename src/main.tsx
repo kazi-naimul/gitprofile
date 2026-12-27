@@ -1,9 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import GitProfile from './components/gitprofile.tsx';
+import { HelmetProvider } from 'react-helmet-async';
+import '@fontsource-variable/geist/index.css';
+import './index.css';
+import App from './app';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <GitProfile config={CONFIG} />;
+    <HelmetProvider>
+      <App />
+    </HelmetProvider>
   </React.StrictMode>,
 );

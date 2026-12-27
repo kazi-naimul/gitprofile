@@ -9,18 +9,26 @@ const CONFIG = {
    * If you are deploying to https://<USERNAME>.github.io/<REPO_NAME>/,
    * for example your repository is at https://github.com/arifszn/portfolio, then set base to '/portfolio/'.
    */
- /* base: '/gitprofile/',*/
+  /* base: '/gitprofile/',*/
+  // Shown at the top of the page.
+  intro: {
+    name: 'Kazi Naimul Hoque',
+    text: 'Senior software engineer in Dhaka. I have been building web apps and backend systems since 2017.',
+  },
   projects: {
     github: {
       display: true, // Display GitHub projects?
-      header: 'Github Projects',
       mode: 'automatic', // Mode can be: 'automatic' or 'manual'
       automatic: {
         sortBy: 'stars', // Sort projects by 'stars' or 'updated'
-        limit: 10, // How many projects to display.
+        limit: 6, // How many projects to display.
         exclude: {
           forks: true, // Forked projects will not be displayed if set to true.
-          projects: [], // These projects will not be displayed. example: ['arifszn/my-project1', 'arifszn/my-project2']
+          projects: [
+            // Release and landing page repositories
+            'kazi-naimul/boiaura-landing',
+            'kazi-naimul/boiaura-releases',
+          ],
         },
       },
       manual: {
@@ -29,29 +37,44 @@ const CONFIG = {
       },
     },
     external: {
-      header: 'My Projects',
-      // To hide the `External Projects` section, keep it empty.
       projects: [
         {
-      title: '@kazinaimul/rabbitmq (NPM Package)',
-      description:
-        'RabbitMQ Helper: Simplifying RabbitMQ integration in Node.js. Easily connect, publish messages, and consume with easy retry mechanism.',
-      imageUrl: 'https://i.ibb.co/PNSDKzh/screenshot-www-npmjs-com-2023-12-25-12-43-16.png" alt="screenshot-www-npmjs-com-2023-12-25-12-43-16',
-      link: 'https://www.npmjs.com/package/@kazinaimul/rabbitmq',
-    },
-    {
-      title: 'IMAAA (Mobile APP)',
-      description:
-        'In this app the ex cadets of International Maritime Academy can find their information. The main purpose of this app is to find their blood group in emergency case.This app is only for IMA ex cadets.',
-      imageUrl: 'https://i.ibb.co/Y2f17N6/screenshot-play-google-com-2023-12-25-12-46-10.png" alt="screenshot-play-google-com-2023-12-25-12-46-10',
-      link: 'https://play.google.com/store/apps/details?id=com.imaaa&pcampaignid=web_share',
-    },
+          title: '@kazinaimul/rabbitmq',
+          kind: 'npm package',
+          description:
+            'Simplifies RabbitMQ integration in Node.js. Connect, publish and consume messages with an easy retry mechanism.',
+          link: 'https://www.npmjs.com/package/@kazinaimul/rabbitmq',
+        },
+        {
+          title: 'IMAAA',
+          kind: 'Mobile app',
+          description:
+            'Helps ex-cadets of International Maritime Academy find their information, mainly blood groups in an emergency.',
+          link: 'https://play.google.com/store/apps/details?id=com.imaaa',
+        },
+        {
+          title: 'TrackMint',
+          kind: 'Mobile app',
+          description:
+            'An offline-first money tracker that keeps your data in your own Google Sheet.',
+          link: 'https://trackmint.kazinaimulhoque.com/',
+          imageUrl: 'https://trackmint.kazinaimulhoque.com/assets/icon.png',
+        },
+        {
+          title: 'Boiaura',
+          kind: 'Mobile and desktop app',
+          description:
+            'A calm EPUB and PDF reader for books in Bangla and English.',
+          link: 'https://boiaura.kazinaimulhoque.com/',
+          imageUrl: 'https://boiaura.kazinaimulhoque.com/assets/symbol.png',
+        },
       ],
     },
   },
   seo: {
     title: 'Kazi Naimul Hoque - Portfolio',
-    description: 'Tech and Startup Enthusiast',
+    description:
+      'Senior software engineer in Dhaka, building web apps and backend systems.',
     imageURL: 'https://avatars.githubusercontent.com/u/90389165?v=4',
   },
   social: {
@@ -80,17 +103,17 @@ const CONFIG = {
     'PHP',
     'Laravel',
     'JavaScript',
-    'Typescript',
+    'TypeScript',
     'Node.js',
     'React.js',
     'Python',
     'MySQL',
     'PostgreSQL',
-    'Mongodb',
+    'MongoDB',
     'RabbitMQ',
     'Git',
     'Docker',
-    'Kubernates'
+    'Kubernetes',
   ],
   experiences: [
     {
@@ -99,6 +122,7 @@ const CONFIG = {
       from: 'March 2025',
       to: 'Present',
       companyLink: 'https://miaki.co',
+      logo: '/logos/miaki.png',
     },
     {
       company: 'RoBenDevs',
@@ -106,6 +130,7 @@ const CONFIG = {
       from: 'April 2024',
       to: 'March 2025',
       companyLink: 'https://robendevs.com',
+      logo: '/logos/robendevs.png',
     },
     {
       company: 'RoBenDevs',
@@ -113,6 +138,7 @@ const CONFIG = {
       from: 'September 2023',
       to: 'March 2024',
       companyLink: 'https://robendevs.com',
+      logo: '/logos/robendevs.png',
     },
     {
       company: 'Orangetoolz',
@@ -120,6 +146,7 @@ const CONFIG = {
       from: 'Jan 2022',
       to: 'August 2023',
       companyLink: 'https://orangetoolz.com',
+      logo: '/logos/orangetoolz.png',
     },
     {
       company: 'Orangetoolz',
@@ -127,6 +154,7 @@ const CONFIG = {
       from: 'Jan 2019',
       to: 'Dec 2021',
       companyLink: 'https://orangetoolz.com',
+      logo: '/logos/orangetoolz.png',
     },
     {
       company: 'Orangetoolz',
@@ -134,21 +162,14 @@ const CONFIG = {
       from: 'Dec 2017',
       to: 'Dec 2018',
       companyLink: 'https://orangetoolz.com',
+      logo: '/logos/orangetoolz.png',
     },
   ],
-  /* certifications: [
-    {
-      name: 'Lorem ipsum',
-      body: 'Lorem ipsum dolor sit amet',
-      year: 'March 2022',
-      link: 'https://example.com'
-    },
-  ], */
-
   educations: [
-     {
+    {
       institution: 'Chittagong University of Engineering & Technology',
-      degree: 'BSC in CSE',
+      logo: '/logos/cuet.png',
+      degree: 'BSc in Computer Science and Engineering',
       from: '2013',
       to: '2017',
     },
@@ -157,85 +178,11 @@ const CONFIG = {
   blog: {
     source: 'dev', // medium | dev
     username: 'kazinaimul', // to hide blog section, keep it empty
-    limit: 10, // How many articles to display. Max is 10.
+    limit: 5, // How many articles to display. Max is 10.
   },
   googleAnalytics: {
     id: 'G-YF5D91SGTX', // GA3 tracking id/GA4 tag id UA-XXXXXXXXX-X | G-XXXXXXXXXX
   },
-  // Track visitor interaction and behavior. https://www.hotjar.com
-  hotjar: {
-    id: '',
-    snippetVersion: 6,
-  },
-  themeConfig: {
-    defaultTheme: 'forest',
-
-    // Hides the switch in the navbar
-    // Useful if you want to support a single color mode
-    disableSwitch: true,
-
-    // Should use the prefers-color-scheme media-query,
-    // using user system preferences, instead of the hardcoded defaultTheme
-    respectPrefersColorScheme: false,
-
-    // Display the ring in Profile picture
-    displayAvatarRing: true,
-
-    // Available themes. To remove any theme, exclude from here.
-    themes: [
-      'light',
-      'dark',
-      'cupcake',
-      'bumblebee',
-      'emerald',
-      'corporate',
-      'synthwave',
-      'retro',
-      'cyberpunk',
-      'valentine',
-      'halloween',
-      'garden',
-      'forest',
-      'aqua',
-      'lofi',
-      'pastel',
-      'fantasy',
-      'wireframe',
-      'black',
-      'luxury',
-      'dracula',
-      'cmyk',
-      'autumn',
-      'business',
-      'acid',
-      'lemonade',
-      'night',
-      'coffee',
-      'winter',
-      'dim',
-      'nord',
-      'sunset',
-      'procyon',
-    ],
-
-    // Custom theme, applied to `procyon` theme
-    customTheme: {
-      primary: '#fc055b',
-      secondary: '#219aaf',
-      accent: '#e8d03a',
-      neutral: '#2A2730',
-      'base-100': '#E3E3ED',
-      '--rounded-box': '3rem',
-      '--rounded-btn': '3rem',
-    },
-  },
-
-  // Optional Footer. Supports plain text or HTML.
-  footer: `Made with <a 
-      class="text-primary" href="https://github.com/arifszn/gitprofile"
-      target="_blank"
-      rel="noreferrer"
-    >GitProfile</a> and ❤️`,
 
   enablePWA: true,
 };

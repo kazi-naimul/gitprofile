@@ -24,6 +24,7 @@ export default defineConfig({
             registerType: 'autoUpdate',
             workbox: {
               navigateFallback: undefined,
+              globPatterns: ['**/*.{js,css,html,woff2}'],
             },
             includeAssets: ['logo.png'],
             manifest: {
