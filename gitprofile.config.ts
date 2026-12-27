@@ -60,13 +60,6 @@ const CONFIG = {
           link: 'https://www.npmjs.com/package/@kazinaimul/rabbitmq',
         },
         {
-          title: 'IMAAA',
-          kind: 'Mobile app',
-          description:
-            'Helps ex-cadets of International Maritime Academy find their information, mainly blood groups in an emergency.',
-          link: 'https://play.google.com/store/apps/details?id=com.imaaa',
-        },
-        {
           title: 'TrackMint',
           kind: 'Mobile app',
           description:
@@ -81,6 +74,13 @@ const CONFIG = {
             'A calm EPUB and PDF reader for books in Bangla and English.',
           link: 'https://boiaura.kazinaimulhoque.com/',
           imageUrl: 'https://boiaura.kazinaimulhoque.com/assets/symbol.png',
+        },
+        {
+          title: 'IMAAA',
+          kind: 'Mobile app',
+          description:
+            'Helps ex-cadets of International Maritime Academy find their information, mainly blood groups in an emergency.',
+          link: 'https://play.google.com/store/apps/details?id=com.imaaa',
         },
       ],
     },
